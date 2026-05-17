@@ -2,183 +2,387 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Image from 'next/image';
+import {
+  ChevronLeft,
+  ChevronRight
+} from 'lucide-react';
 
 const galleryItems = [
   {
     id: 1,
-    category: 'Automotive Components',
-    description: 'Engine parts, transmission components, and driveline assemblies',
-    color: 'from-blue-500 to-blue-600',
+    title: 'Precision Turned Components',
+
+    description:
+      'High precision turned parts for automotive and engineering applications.',
+
+    image: '/products/turned-components.jpg'
   },
+
   {
     id: 2,
-    category: 'CNC Parts',
-    description: 'Precision-machined components for industrial applications',
-    color: 'from-indigo-500 to-indigo-600',
+
+    title: 'CNC Machined Parts',
+
+    description:
+      'Advanced CNC manufactured components with high dimensional accuracy.',
+
+    image: '/products/cnc-parts.jpg'
   },
+
   {
     id: 3,
-    category: 'Turned Components',
-    description: 'High-precision cylindrical parts for automotive systems',
-    color: 'from-cyan-500 to-cyan-600',
+
+    title: 'Automotive Precision Parts',
+
+    description:
+      'Automotive components developed for OEM and industrial usage.',
+
+    image: '/products/automotive-parts.jpg'
   },
+
   {
     id: 4,
-    category: 'Forged Components',
-    description: 'High-strength parts manufactured through cold forging process',
-    color: 'from-teal-500 to-teal-600',
+
+    title: 'Cold Forged Components',
+
+    description:
+      'Durable forged products manufactured for heavy-duty applications.',
+
+    image: '/products/cold-forging.jpg'
   },
+
   {
     id: 5,
-    category: 'Custom Solutions',
-    description: 'Tailored components designed to your specifications',
-    color: 'from-blue-400 to-cyan-500',
+
+    title: 'Custom Engineering Parts',
+
+    description:
+      'Customized components built according to client specifications.',
+
+    image: '/products/custom-parts.jpg'
   },
+
   {
     id: 6,
-    category: 'OEM Supplies',
-    description: 'Bulk supply for original equipment manufacturers',
-    color: 'from-indigo-400 to-blue-500',
-  },
+
+    title: 'OEM Product Solutions',
+
+    description:
+      'Production support and bulk manufacturing for OEM requirements.',
+
+    image: '/products/oem-parts.jpg'
+  }
 ];
 
 export default function ProductGallery() {
+
   const [currentIndex, setCurrentIndex] = useState(0);
+
   const [isAutoPlay, setIsAutoPlay] = useState(true);
+
   const autoPlayRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Auto-scroll functionality
   useEffect(() => {
+
     if (isAutoPlay) {
+
       autoPlayRef.current = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % galleryItems.length);
-      }, 4000); // Change every 4 seconds
+
+        setCurrentIndex(
+          (prev) => (prev + 1) % galleryItems.length
+        );
+
+      }, 3500);
+
     }
+
     return () => {
+
       if (autoPlayRef.current) {
         clearInterval(autoPlayRef.current);
       }
+
     };
+
   }, [isAutoPlay]);
 
   const handlePrevious = () => {
+
     setIsAutoPlay(false);
-    setCurrentIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
+
+    setCurrentIndex(
+      (prev) =>
+        (prev - 1 + galleryItems.length) %
+        galleryItems.length
+    );
+
   };
 
   const handleNext = () => {
+
     setIsAutoPlay(false);
-    setCurrentIndex((prev) => (prev + 1) % galleryItems.length);
+
+    setCurrentIndex(
+      (prev) =>
+        (prev + 1) %
+        galleryItems.length
+    );
+
   };
 
   const handleDotClick = (index: number) => {
+
     setIsAutoPlay(false);
+
     setCurrentIndex(index);
+
   };
 
-  // Calculate visible items based on screen size
-  const getVisibleItems = () => {
-    const itemsToShow = 3; // Show 3 items on desktop, adjust for mobile
-    const items = [];
-    for (let i = 0; i < itemsToShow; i++) {
-      items.push(galleryItems[(currentIndex + i) % galleryItems.length]);
-    }
-    return items;
-  };
+  const visibleItems = [];
 
-  const visibleItems = getVisibleItems();
+  for (let i = 0; i < 3; i++) {
+
+    visibleItems.push(
+      galleryItems[
+        (currentIndex + i) %
+        galleryItems.length
+      ]
+    );
+
+  }
 
   return (
-    <div className="relative w-full">
-      {/* Gallery Container */}
-      <div className="relative overflow-hidden">
-        {/* Items Container */}
-        <div className="relative h-80 md:h-96 lg:h-80">
-          <div className="flex items-center justify-center h-full">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 w-full px-4 md:px-0">
-              {visibleItems.map((item, idx) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, x: 100 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -100 }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="h-full"
-                >
-                  <div className={`bg-gradient-to-br ${item.color} rounded-lg md:rounded-xl p-6 md:p-8 text-white h-full flex flex-col justify-between hover:shadow-2xl transition-all duration-300 hover:scale-105 group cursor-pointer`}>
-                    {/* Top Section */}
-                    <div>
-                      <div className="w-12 h-12 bg-white/20 rounded-lg mb-4 group-hover:bg-white/30 transition-colors" />
-                      <h3 className="text-lg md:text-xl font-bold mb-2 group-hover:translate-y-1 transition-transform">
-                        {item.category}
-                      </h3>
-                    </div>
-                    
-                    {/* Bottom Section */}
-                    <p className="text-sm text-white/90 leading-relaxed">
-                      {item.description}
-                    </p>
 
-                    {/* Arrow Indicator */}
-                    <div className="mt-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <span className="text-xs font-semibold">Learn More</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
+    <section className="w-full">
+
+      {/* Header */}
+
+      <div className="
+      text-center
+      mb-12
+      space-y-4
+      ">
+
+        <span className="
+        inline-block
+        px-5
+        py-2
+        rounded-full
+        bg-blue-50
+        text-blue-600
+        border
+        border-blue-100
+        font-semibold
+        text-sm
+        ">
+
+          PRODUCT GALLERY
+
+        </span>
+
+        <h2 className="
+        text-4xl
+        md:text-5xl
+        font-bold
+        text-slate-900
+        ">
+
+          Our Product
+
+          <span className="text-blue-600">
+            {" "}Gallery
+          </span>
+
+        </h2>
+
+        <p className="
+        text-lg
+        text-slate-600
+        max-w-3xl
+        mx-auto
+        ">
+
+          Explore precision engineered automotive,
+          CNC machined and custom manufactured
+          components from Jeet Autotech.
+
+        </p>
+
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="flex items-center justify-between mt-6 md:mt-8 px-4 md:px-0">
+      {/* Gallery */}
+
+      <div className="
+      grid
+      grid-cols-1
+      md:grid-cols-2
+      lg:grid-cols-3
+      gap-8
+      ">
+
+        {visibleItems.map((item, index) => (
+
+          <motion.div
+
+            key={item.id}
+
+            initial={{
+              opacity: 0,
+              y: 30
+            }}
+
+            animate={{
+              opacity: 1,
+              y: 0
+            }}
+
+            transition={{
+              duration: 0.5,
+              delay: index * 0.1
+            }}
+
+            whileHover={{
+              y: -10
+            }}
+
+            className="
+            bg-white
+            rounded-3xl
+            overflow-hidden
+            shadow-lg
+            hover:shadow-2xl
+            transition-all
+            duration-300
+            "
+          >
+
+            <div className="
+            relative
+            h-[260px]
+            overflow-hidden
+            ">
+
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                className="
+                object-cover
+                hover:scale-110
+                transition-transform
+                duration-700
+                "
+              />
+
+            </div>
+
+            <div className="p-7">
+
+              <h3 className="
+              text-xl
+              font-bold
+              text-slate-900
+              mb-3
+              ">
+
+                {item.title}
+
+              </h3>
+
+              <p className="
+              text-slate-600
+              leading-relaxed
+              ">
+
+                {item.description}
+
+              </p>
+
+            </div>
+
+          </motion.div>
+
+        ))}
+
+      </div>
+
+      {/* Navigation */}
+
+      <div className="
+      flex
+      justify-center
+      items-center
+      gap-5
+      mt-10
+      ">
+
         <button
           onClick={handlePrevious}
-          className="p-2 md:p-3 bg-primary hover:bg-blue-800 text-white rounded-lg transition-all duration-200 active:scale-95 group"
-          aria-label="Previous products"
+          className="
+          w-12
+          h-12
+          rounded-xl
+          bg-blue-600
+          text-white
+          flex
+          items-center
+          justify-center
+          "
         >
-          <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
+
+          <ChevronLeft />
+
         </button>
 
-        {/* Indicators */}
-        <div className="flex items-center gap-2">
-          {galleryItems.map((_, index) => (
-            <motion.button
-              key={index}
-              onClick={() => handleDotClick(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                index === currentIndex
-                  ? 'bg-primary w-8'
-                  : 'bg-gray-300 w-2 hover:bg-gray-400'
-              }`}
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.9 }}
-              aria-label={`Go to product ${index + 1}`}
-            />
-          ))}
-        </div>
+        {galleryItems.map((_, index) => (
+
+          <button
+
+            key={index}
+
+            onClick={() =>
+              handleDotClick(index)
+            }
+
+            className={`
+            h-2
+            rounded-full
+            transition-all
+
+            ${
+              index === currentIndex
+
+              ? 'w-8 bg-blue-600'
+
+              : 'w-2 bg-gray-300'
+            }
+            `}
+          />
+
+        ))}
 
         <button
           onClick={handleNext}
-          className="p-2 md:p-3 bg-primary hover:bg-blue-800 text-white rounded-lg transition-all duration-200 active:scale-95 group"
-          aria-label="Next products"
+          className="
+          w-12
+          h-12
+          rounded-xl
+          bg-blue-600
+          text-white
+          flex
+          items-center
+          justify-center
+          "
         >
-          <ChevronRight className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
+
+          <ChevronRight />
+
         </button>
+
       </div>
 
-      {/* Auto-play Toggle */}
-      <div className="mt-4 md:mt-6 text-center">
-        <button
-          onClick={() => setIsAutoPlay(!isAutoPlay)}
-          className="text-xs md:text-sm text-muted-foreground hover:text-primary transition-colors"
-        >
-          {isAutoPlay ? '⏸ Auto-play Active' : '▶ Resume Auto-play'}
-        </button>
-      </div>
-    </div>
+    </section>
+
   );
 }

@@ -4,218 +4,455 @@ import Image from 'next/image';
 
 const categories = [
   {
-    title: 'Automotive Components',
-    image: '/automotive-parts.jpg',
+    title: 'Precision Turned Components',
+    image: '/precision-turned.jpg',
+
     items: [
-      'Engine cylinder heads and blocks',
-      'Transmission parts and gears',
-      'Driveline and axle components',
-      'Suspension system parts',
-      'Brake system components',
+      'Bushes',
+      'Pins',
+      'Shafts',
+      'Spacers',
+      'Sleeves',
+      'Threaded Components',
     ],
   },
+
   {
-    title: 'CNC Machined Parts',
-    image: '/cnc-machining-process.jpg',
+    title: 'CNC Machined Components',
+    image: '/cnc-machined.jpg',
+
     items: [
-      'Precision cylindrical components',
-      'Complex multi-axis parts',
-      'Industrial machinery components',
-      'Hydraulic system parts',
-      'Electronic equipment housing',
+      'Automotive Parts',
+      'Industrial Components',
+      'Custom Machining',
+      'OEM Parts',
+      'High Accuracy Components',
     ],
   },
+
   {
-    title: 'Turned Components',
-    image: '/parts-catalog.jpg',
+    title: 'Cold Forged Components',
+    image: '/cold-forging.jpg',
+
     items: [
-      'High-precision shafts',
-      'Spindle components',
-      'Bearing races',
-      'Bushing assemblies',
-      'Precision fasteners',
+      'Forged Parts',
+      'Heavy Duty Fasteners',
+      'Industrial Components',
+      'Custom Forged Items',
     ],
   },
+
   {
+    title: 'OEM Manufacturing',
+    image: '/oem-products.jpg',
+
+    items: [
+      'Bulk Production',
+      'Client Drawings',
+      'Prototype Development',
+      'Custom Solutions',
+    ],
+  },
+];
+
+const gallery = [
+  {
+    image: '/product1.jpg',
+    title: 'Precision Bushes',
+  },
+
+  {
+    image: '/product2.jpg',
+    title: 'CNC Shafts',
+  },
+
+  {
+    image: '/product3.jpg',
     title: 'Forged Components',
-    image: '/cold-forging-process.jpg',
-    items: [
-      'High-strength automotive parts',
-      'Industrial equipment components',
-      'Connecting rods',
-      'Steering components',
-      'Heavy-duty fasteners',
-    ],
+  },
+
+  {
+    image: '/product4.jpg',
+    title: 'OEM Parts',
+  },
+
+  {
+    image: '/product5.jpg',
+    title: 'Threaded Components',
+  },
+
+  {
+    image: '/product6.jpg',
+    title: 'Industrial Pins',
   },
 ];
 
 const specifications = [
   {
-    category: 'Precision Range',
-    details: ['Tolerance: ±0.02 to ±0.1mm', 'Surface finish: Ra 0.4 to 3.2', 'Dimensional accuracy: ±0.05mm'],
+    title: 'Precision',
+
+    details: [
+      'Tolerance ±0.02 mm',
+      'Fine Surface Finish',
+      'High Accuracy Machining',
+    ],
   },
+
   {
-    category: 'Material Options',
-    details: ['Cast Iron (FG, SG)', 'Aluminum alloys', 'Steel alloys', 'Stainless Steel', 'Brass & Copper'],
+    title: 'Materials',
+
+    details: [
+      'MS',
+      'EN Steel',
+      'Stainless Steel',
+      'Brass',
+      'Aluminium',
+    ],
   },
+
   {
-    category: 'Production Capacity',
-    details: ['Monthly output: 1M+ units', 'Batch sizes: 100 to 100,000+', 'Turnaround: 2-4 weeks standard'],
+    title: 'Production',
+
+    details: [
+      'Bulk Manufacturing',
+      'OEM Supply',
+      'Fast Delivery',
+      'Custom Orders',
+    ],
   },
 ];
 
 export default function ProductsPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-white">
+
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-background to-secondary/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-4">
-            <h1 className="text-5xl lg:text-6xl font-bold text-foreground text-balance">
-              Our Products
+      {/* HERO */}
+
+      <section className="pt-32 pb-20 bg-gradient-to-b from-white to-blue-50">
+
+        <div className="max-w-7xl mx-auto px-4">
+
+          <div className="text-center">
+
+            <h1 className="text-5xl lg:text-6xl font-bold text-slate-900">
+
+              Our <span className="text-blue-600">
+
+                Products
+
+              </span>
+
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-balance">
-              Comprehensive range of precision-engineered automotive and industrial components
+
+            <p className="mt-6 text-xl text-slate-600 max-w-3xl mx-auto">
+
+              Precision engineered automotive and industrial
+              components manufactured using advanced CNC,
+              turning and forging technology.
+
             </p>
+
           </div>
+
         </div>
+
       </section>
 
-      {/* Product Categories */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-slate-900 text-center mb-16 text-balance">
-            Product <span className="text-blue-600">Categories</span>
+      {/* PRODUCT CATEGORIES */}
+
+      <section className="py-20">
+
+        <div className="max-w-7xl mx-auto px-4">
+
+          <h2 className="text-4xl font-bold text-center mb-14">
+
+            Product Categories
+
           </h2>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {categories.map((category, index) => (
+
+            {categories.map((item,index)=>(
+
               <div
                 key={index}
-                className="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
+                className="
+                relative
+                rounded-2xl
+                overflow-hidden
+                shadow-xl
+                group
+                "
               >
-                {/* Background Image */}
-                <Image
-                  src={category.image}
-                  alt={category.title}
-                  width={600}
-                  height={400}
-                  className="object-cover w-full h-64 group-hover:scale-110 transition-transform duration-500 brightness-40"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent" />
 
-                {/* Content Overlay */}
-                <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                  <h3 className="text-2xl font-bold text-white mb-4">{category.title}</h3>
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  width={700}
+                  height={450}
+                  className="
+                  w-full
+                  h-80
+                  object-cover
+                  brightness-50
+                  group-hover:scale-110
+                  transition
+                  duration-500
+                  "
+                />
+
+                <div className="
+                absolute
+                inset-0
+                bg-gradient-to-t
+                from-black
+                to-transparent
+                " />
+
+                <div className="
+                absolute
+                bottom-0
+                p-8
+                text-white
+                ">
+
+                  <h3 className="text-2xl font-bold mb-4">
+
+                    {item.title}
+
+                  </h3>
+
                   <ul className="space-y-2">
-                    {category.items.map((item, itemIndex) => (
-                      <li
-                        key={itemIndex}
-                        className="flex items-start gap-2 text-slate-200 text-sm"
-                      >
-                        <span className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-1.5 flex-shrink-0" />
-                        <span>{item}</span>
+
+                    {item.items.map((x,i)=>(
+
+                      <li key={i}>
+
+                        • {x}
+
                       </li>
+
                     ))}
+
                   </ul>
+
                 </div>
+
               </div>
+
             ))}
+
           </div>
+
         </div>
+
       </section>
 
-      {/* Specifications & Capabilities */}
-      <section className="py-20 bg-secondary/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-foreground text-center mb-16 text-balance">
-            Technical Specifications
+      {/* PRODUCT GALLERY */}
+
+      <section className="py-20 bg-slate-50">
+
+        <div className="max-w-7xl mx-auto px-4">
+
+          <h2 className="text-4xl font-bold text-center mb-14">
+
+            Product Gallery
+
           </h2>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {specifications.map((spec, index) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {gallery.map((item,index)=>(
+
               <div
                 key={index}
-                className="bg-white rounded-xl p-6 border border-border shadow-sm hover:shadow-lg transition-shadow"
+                className="
+                bg-white
+                rounded-2xl
+                overflow-hidden
+                shadow-lg
+                hover:shadow-2xl
+                transition
+                "
               >
-                <h3 className="text-lg font-bold text-foreground mb-4">{spec.category}</h3>
-                <ul className="space-y-2">
-                  {spec.details.map((detail, detailIndex) => (
-                    <li
-                      key={detailIndex}
-                      className="flex items-start gap-2 text-sm text-muted-foreground"
-                    >
-                      <span className="w-1.5 h-1.5 bg-primary rounded-full mt-1.5 flex-shrink-0" />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  width={500}
+                  height={350}
+                  className="
+                  w-full
+                  h-64
+                  object-cover
+                  hover:scale-105
+                  transition
+                  duration-500
+                  "
+                />
+
+                <div className="p-6">
+
+                  <h3 className="
+                  text-xl
+                  font-semibold
+                  text-slate-900
+                  ">
+
+                    {item.title}
+
+                  </h3>
+
+                </div>
+
               </div>
+
             ))}
+
           </div>
+
         </div>
+
       </section>
 
-      {/* Quality Standards */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h2 className="text-4xl font-bold text-slate-900 text-balance">
-              Quality Standards & <span className="text-blue-600">Certifications</span>
-            </h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
-              All our products are manufactured under ISO 9001:2015 certified quality management
-              systems. We conduct rigorous testing and inspection at every stage of production to
-              ensure consistent excellence and reliability.
-            </p>
+      {/* PRODUCT DETAILS */}
 
-            <div className="grid sm:grid-cols-2 gap-6 mt-8">
-              <div className="bg-white rounded-xl p-8 border-2 border-blue-200 shadow-lg hover:shadow-xl hover:border-blue-400 transition-all duration-300">
-                <p className="text-5xl font-bold text-blue-600 mb-2">99.8%</p>
-                <p className="text-base font-medium text-slate-700">Defect-Free Delivery Rate</p>
+      <section className="py-20 bg-white">
+
+        <div className="max-w-7xl mx-auto px-4">
+
+          <h2 className="
+          text-4xl
+          font-bold
+          text-center
+          mb-16
+          ">
+
+            Product Features
+
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-8">
+
+            {specifications.map((item,index)=>(
+
+              <div
+                key={index}
+                className="
+                bg-blue-50
+                p-8
+                rounded-2xl
+                border
+                border-blue-100
+                hover:border-blue-400
+                transition
+                "
+              >
+
+                <h3 className="
+                text-2xl
+                font-bold
+                text-blue-600
+                mb-5
+                ">
+
+                  {item.title}
+
+                </h3>
+
+                <ul className="space-y-3">
+
+                  {item.details.map((detail,i)=>(
+
+                    <li
+                      key={i}
+                      className="text-slate-700"
+                    >
+
+                      • {detail}
+
+                    </li>
+
+                  ))}
+
+                </ul>
+
               </div>
-              <div className="bg-white rounded-xl p-8 border-2 border-blue-200 shadow-lg hover:shadow-xl hover:border-blue-400 transition-all duration-300">
-                <p className="text-5xl font-bold text-blue-600 mb-2">±0.02mm</p>
-                <p className="text-base font-medium text-slate-700">Minimum Tolerance</p>
-              </div>
-              <div className="bg-white rounded-xl p-8 border-2 border-blue-200 shadow-lg hover:shadow-xl hover:border-blue-400 transition-all duration-300">
-                <p className="text-5xl font-bold text-blue-600 mb-2">1M+</p>
-                <p className="text-base font-medium text-slate-700">Monthly Capacity</p>
-              </div>
-              <div className="bg-white rounded-xl p-8 border-2 border-blue-200 shadow-lg hover:shadow-xl hover:border-blue-400 transition-all duration-300">
-                <p className="text-3xl font-bold text-blue-600 mb-2">ISO 9001:2015</p>
-                <p className="text-base font-medium text-slate-700">Certified Quality</p>
-              </div>
-            </div>
+
+            ))}
+
           </div>
+
         </div>
+
       </section>
 
-      {/* Custom Solutions */}
-      <section className="py-20 bg-secondary/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-xl p-12 text-center space-y-6 border border-border">
-            <h2 className="text-4xl font-bold text-foreground text-balance">
-              Custom Solutions Available
+      {/* CUSTOM OEM */}
+
+      <section className="py-20 bg-blue-50">
+
+        <div className="max-w-5xl mx-auto px-4">
+
+          <div className="
+          bg-white
+          p-12
+          rounded-3xl
+          shadow-xl
+          text-center
+          ">
+
+            <h2 className="
+            text-4xl
+            font-bold
+            mb-6
+            ">
+
+              Custom OEM Manufacturing
+
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              We specialize in developing custom components tailored to your specific requirements.
-              Our engineering team works closely with clients to design and manufacture components
-              that meet exact specifications, quality standards, and delivery schedules.
+
+            <p className="
+            text-lg
+            text-slate-600
+            mb-8
+            leading-relaxed
+            ">
+
+              Jeet Autotech develops custom precision parts
+              according to client drawings, dimensions,
+              tolerance requirements and industrial standards.
+
             </p>
+
             <a
               href="/contact"
-              className="inline-block px-8 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors"
+              className="
+              inline-block
+              px-8
+              py-4
+              rounded-xl
+              bg-blue-600
+              text-white
+              font-semibold
+              hover:bg-blue-700
+              transition
+              "
             >
-              Request Custom Solution
+
+              Request Custom Product
+
             </a>
+
           </div>
+
         </div>
+
       </section>
 
       <Footer />
+
     </main>
   );
 }

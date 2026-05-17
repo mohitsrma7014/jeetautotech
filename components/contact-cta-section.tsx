@@ -1,63 +1,381 @@
 'use client';
 
 import Link from 'next/link';
-import { Mail, Phone, MapPin } from 'lucide-react';
+
+import {
+  Mail,
+  Phone,
+  MapPin,
+  ArrowRight
+} from 'lucide-react';
 
 export default function ContactCTASection() {
+
   return (
-    <section className="py-12 md:py-20 bg-white relative overflow-hidden">
-      {/* Decorative accents */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 bg-blue-600/5 rounded-full blur-3xl -z-10" />
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Title */}
-        <div className="text-center mb-12 md:mb-16 space-y-3 md:space-y-4 animate-fade-in-up">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 text-balance">
-            Ready to <span className="text-blue-600">Partner</span> With Us?
+
+    <section className="
+    py-16
+    md:py-24
+    bg-white
+    relative
+    overflow-hidden
+    ">
+
+      {/* Background Effects */}
+
+      <div className="
+      absolute
+      top-0
+      right-0
+      w-96
+      h-96
+      bg-blue-600/5
+      rounded-full
+      blur-3xl
+      -z-10
+      " />
+
+      <div className="
+      absolute
+      bottom-0
+      left-0
+      w-72
+      h-72
+      bg-blue-600/5
+      rounded-full
+      blur-3xl
+      -z-10
+      " />
+
+      <div className="
+      max-w-7xl
+      mx-auto
+      px-4
+      sm:px-6
+      lg:px-8
+      ">
+
+        {/* Heading */}
+
+        <div className="
+        text-center
+        mb-14
+        space-y-4
+        ">
+
+          <h2 className="
+          text-3xl
+          md:text-5xl
+          font-bold
+          text-slate-900
+          ">
+
+            Ready to
+
+            <span className="text-blue-600">
+
+              {" "}Partner{" "}
+
+            </span>
+
+            With Us?
+
           </h2>
-          <p className="text-base md:text-lg text-slate-600 max-w-2xl mx-auto text-balance">
-            Let's discuss your manufacturing needs and find the perfect solution
+
+          <p className="
+          text-lg
+          text-slate-600
+          max-w-3xl
+          mx-auto
+          ">
+
+            Discuss your precision engineering,
+            cold forging, CNC machining and OEM
+            manufacturing requirements with our team.
+
           </p>
+
         </div>
 
-        {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
-          <div className="bg-white border border-blue-200 rounded-lg md:rounded-xl p-6 md:p-8 text-center hover:shadow-xl hover:shadow-blue-200 hover:border-blue-400 hover:scale-105 transition-all duration-300 animate-fade-in-up group" style={{ animationDelay: '0s' }}>
-            <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mx-auto mb-4 group-hover:bg-blue-600 group-hover:scale-110 transition-all duration-300">
-              <Phone className="w-6 h-6 text-blue-600 group-hover:text-white transition-colors" />
+        {/* Contact Cards */}
+
+        <div className="
+        grid
+        grid-cols-1
+        md:grid-cols-3
+        gap-8
+        mb-14
+        ">
+
+          {/* Phone */}
+
+          <div className="
+          bg-white
+          rounded-2xl
+          border
+          border-blue-100
+          p-8
+          text-center
+          hover:shadow-2xl
+          hover:border-blue-400
+          transition-all
+          duration-300
+          group
+          ">
+
+            <div className="
+            w-14
+            h-14
+            mx-auto
+            mb-5
+            rounded-xl
+            bg-blue-100
+            flex
+            items-center
+            justify-center
+            group-hover:bg-blue-600
+            transition
+            ">
+
+              <Phone className="
+              w-6
+              h-6
+              text-blue-600
+              group-hover:text-white
+              " />
+
             </div>
-            <h3 className="text-base md:text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">Phone</h3>
-            <p className="text-xs md:text-sm text-slate-600">+91-XXX-XXX-XXXX</p>
+
+            <h3 className="
+            text-xl
+            font-bold
+            mb-4
+            text-slate-900
+            ">
+
+              Call Us
+
+            </h3>
+
+            <a
+              href="tel:+919001560326"
+              className="
+              block
+              text-slate-600
+              hover:text-blue-600
+              mb-2
+              "
+            >
+
+              +91 9001560326
+
+            </a>
+
+            <a
+              href="tel:+919525322057"
+              className="
+              block
+              text-slate-600
+              hover:text-blue-600
+              "
+            >
+
+              +91 9525322057
+
+            </a>
+
           </div>
 
-          <div className="bg-white border border-blue-200 rounded-lg md:rounded-xl p-6 md:p-8 text-center hover:shadow-xl hover:shadow-blue-200 hover:border-blue-400 hover:scale-105 transition-all duration-300 animate-fade-in-up group" style={{ animationDelay: '0.1s' }}>
-            <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mx-auto mb-4 group-hover:bg-blue-600 group-hover:scale-110 transition-all duration-300">
-              <Mail className="w-6 h-6 text-blue-600 group-hover:text-white transition-colors" />
+          {/* Email */}
+
+          <div className="
+          bg-white
+          rounded-2xl
+          border
+          border-blue-100
+          p-8
+          text-center
+          hover:shadow-2xl
+          hover:border-blue-400
+          transition-all
+          duration-300
+          group
+          ">
+
+            <div className="
+            w-14
+            h-14
+            mx-auto
+            mb-5
+            rounded-xl
+            bg-blue-100
+            flex
+            items-center
+            justify-center
+            group-hover:bg-blue-600
+            transition
+            ">
+
+              <Mail className="
+              w-6
+              h-6
+              text-blue-600
+              group-hover:text-white
+              " />
+
             </div>
-            <h3 className="text-base md:text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">Email</h3>
-            <p className="text-xs md:text-sm text-slate-600">info@jeetautotech.com</p>
+
+            <h3 className="
+            text-xl
+            font-bold
+            mb-4
+            text-slate-900
+            ">
+
+              Email Us
+
+            </h3>
+
+            <a
+              href="mailto:jitendrasingh@jeetautotech.com"
+              className="
+              block
+              text-slate-600
+              hover:text-blue-600
+              break-all
+              mb-2
+              "
+            >
+
+              jitendrasingh@jeetautotech.com
+
+            </a>
+
+            <a
+              href="mailto:cbpatel@jeetautotech.com"
+              className="
+              block
+              text-slate-600
+              hover:text-blue-600
+              break-all
+              "
+            >
+
+              cbpatel@jeetautotech.com
+
+            </a>
+
           </div>
 
-          <div className="bg-white border border-blue-200 rounded-lg md:rounded-xl p-6 md:p-8 text-center hover:shadow-xl hover:shadow-blue-200 hover:border-blue-400 hover:scale-105 transition-all duration-300 animate-fade-in-up group" style={{ animationDelay: '0.2s' }}>
-            <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mx-auto mb-4 group-hover:bg-blue-600 group-hover:scale-110 transition-all duration-300">
-              <MapPin className="w-6 h-6 text-blue-600 group-hover:text-white transition-colors" />
+          {/* Address */}
+
+          <div className="
+          bg-white
+          rounded-2xl
+          border
+          border-blue-100
+          p-8
+          text-center
+          hover:shadow-2xl
+          hover:border-blue-400
+          transition-all
+          duration-300
+          group
+          ">
+
+            <div className="
+            w-14
+            h-14
+            mx-auto
+            mb-5
+            rounded-xl
+            bg-blue-100
+            flex
+            items-center
+            justify-center
+            group-hover:bg-blue-600
+            transition
+            ">
+
+              <MapPin className="
+              w-6
+              h-6
+              text-blue-600
+              group-hover:text-white
+              " />
+
             </div>
-            <h3 className="text-base md:text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">Location</h3>
-            <p className="text-xs md:text-sm text-slate-600">Industrial Area, India</p>
+
+            <h3 className="
+            text-xl
+            font-bold
+            mb-4
+            text-slate-900
+            ">
+
+              Factory Location
+
+            </h3>
+
+            <p className="
+            text-slate-600
+            leading-relaxed
+            ">
+
+              MIA Industrial Area
+
+              <br />
+
+              Alwar – 301030
+
+              <br />
+
+              Rajasthan, India
+
+            </p>
+
           </div>
+
         </div>
 
-        {/* CTA Button */}
-        <div className="text-center animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+        {/* CTA */}
+
+        <div className="text-center">
+
           <Link
+
             href="/contact"
-            className="inline-flex px-6 md:px-8 py-3 md:py-4 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 active:scale-95 transition-all duration-200 shadow-lg hover:shadow-xl"
+
+            className="
+            inline-flex
+            items-center
+            gap-3
+            px-8
+            py-4
+            bg-blue-600
+            text-white
+            rounded-xl
+            font-semibold
+            hover:bg-blue-700
+            hover:shadow-xl
+            transition-all
+            duration-300
+            "
+
           >
+
             Get In Touch
+
+            <ArrowRight className="w-5 h-5" />
+
           </Link>
+
         </div>
+
       </div>
+
     </section>
+
   );
+
 }

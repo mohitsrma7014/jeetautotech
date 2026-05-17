@@ -1,295 +1,582 @@
 import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
 import Image from 'next/image';
-import { Zap, Settings, Gauge, ArrowRight } from 'lucide-react';
+
+import {
+  Settings,
+  Gauge,
+  Zap,
+  ShieldCheck,
+  Factory,
+  Cog
+} from 'lucide-react';
 
 const machinery = [
+
   {
     icon: Settings,
-    title: 'CNC Turning Centers',
-    description: 'Multi-axis precision turning equipment for complex cylindrical components',
-    specs: 'Capacity: 200 x 300mm | Tolerance: ±0.02mm',
+
+    title: 'CNC Turning Machines',
+
+    description:
+      'High precision turning machines for manufacturing precision turned components and automotive parts.',
+
+    specs:
+      'Precision Machining • Multi Operation • High Accuracy'
   },
+
   {
     icon: Gauge,
-    title: 'CNC Milling Centers',
-    description: 'Advanced milling machines for precision rectangular and irregular parts',
-    specs: 'Capacity: 600 x 800mm | Speed: Up to 2000 RPM',
+
+    title: 'CNC Machining Center',
+
+    description:
+      'Advanced machining facility for complex components and OEM applications.',
+
+    specs:
+      'Automotive Parts • CNC Milling • Precision Operations'
   },
+
   {
     icon: Zap,
-    title: 'Cold Forging Press',
-    description: 'High-capacity forging equipment for high-strength components',
-    specs: 'Capacity: 150-250 Tons | Output: 5000+ units/day',
+
+    title: 'Cold Forging Facility',
+
+    description:
+      'Cold forged component production for strength, durability and dimensional consistency.',
+
+    specs:
+      'Cold Forging • High Strength Components'
   },
+
   {
-    icon: Settings,
-    title: 'Precision Inspection Equipment',
-    description: 'State-of-the-art CMM and optical inspection systems',
-    specs: 'Accuracy: ±0.01mm | Full dimensional verification',
+    icon: ShieldCheck,
+
+    title: 'Inspection & Quality Lab',
+
+    description:
+      'Inspection systems for dimensional verification and quality assurance.',
+
+    specs:
+      'Quality Control • Precision Checking'
   },
+
   {
-    icon: Gauge,
-    title: 'Assembly & Testing Lines',
-    description: 'Automated assembly lines with quality verification systems',
-    specs: 'Capacity: 10000+ units/day | Full functional testing',
+    icon: Factory,
+
+    title: 'Production Area',
+
+    description:
+      'Dedicated production section for automotive and industrial component manufacturing.',
+
+    specs:
+      'OEM Supply • Production Management'
   },
+
   {
-    icon: Zap,
-    title: 'Surface Treatment Plants',
-    description: 'Coating and finishing facilities for enhanced durability',
-    specs: 'Processes: Plating, Anodizing, Painting | Capacity: 500+ units/day',
-  },
+    icon: Cog,
+
+    title: 'Finishing & Dispatch',
+
+    description:
+      'Final inspection, packing and dispatch operations for customer delivery.',
+
+    specs:
+      'Inspection • Packing • Dispatch'
+  }
+
 ];
 
 const capabilities = [
-  { label: 'Production Capacity', value: '1M+ units/month' },
-  { label: 'Quality Control Centers', value: '5 ISO certified labs' },
-  { label: 'Total Factory Area', value: '50,000 sqm' },
-  { label: 'Total CNC Equipment', value: '150+ machines' },
+
+  {
+    label:'Products',
+
+    value:'Precision Components'
+  },
+
+  {
+    label:'Manufacturing',
+
+    value:'CNC + Cold Forging'
+  },
+
+  {
+    label:'Industry',
+
+    value:'Automotive OEM'
+  },
+
+  {
+    label:'Quality',
+
+    value:'Inspection Systems'
+  }
+
 ];
 
-export default function InfrastructurePage() {
-  return (
-    <main className="min-h-screen bg-background">
-      <Navbar />
+export default function InfrastructurePage(){
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-background to-secondary/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-4">
-            <h1 className="text-5xl lg:text-6xl font-bold text-foreground text-balance">
-              Our Manufacturing Infrastructure
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-balance">
-              State-of-the-art facilities equipped with advanced technology and precision equipment
-            </p>
-          </div>
-        </div>
-      </section>
+return(
 
-      {/* Capability Highlights */}
-      <section className="py-20 relative overflow-hidden bg-white">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/production-capacity.jpg"
-            alt="Production capacity"
-            fill
-            className="object-cover brightness-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/70 to-slate-900/80" />
-        </div>
+<main className="min-h-screen bg-white">
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {capabilities.map((item, index) => (
-              <div
-                key={index}
-                className="bg-white/95 backdrop-blur rounded-xl p-6 text-center border border-blue-200 hover:border-blue-400 hover:shadow-xl hover:bg-white transition-all duration-300 hover:scale-105"
-              >
-                <p className="text-sm font-medium text-slate-600 mb-2">{item.label}</p>
-                <p className="text-2xl lg:text-3xl font-bold text-blue-600">{item.value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+<Navbar/>
 
-      {/* Facility Gallery */}
-      <section className="py-20 bg-secondary/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-foreground text-center mb-16 text-balance">
-            Manufacturing Facilities
-          </h2>
+{/* HERO */}
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="relative h-80 rounded-xl overflow-hidden shadow-lg group">
-              <Image
-                src="/factory-floor.jpg"
-                alt="Factory floor overview"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                <h3 className="text-2xl font-bold">Production Floor</h3>
-                <p className="text-sm opacity-90">Multi-purpose manufacturing area</p>
-              </div>
-            </div>
+<section className="
+pt-32
+pb-20
+bg-gradient-to-b
+from-blue-50
+to-white
+">
 
-            <div className="relative h-80 rounded-xl overflow-hidden shadow-lg group">
-              <Image
-                src="/cnc-machinery.jpg"
-                alt="CNC machinery"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                <h3 className="text-2xl font-bold">CNC Center</h3>
-                <p className="text-sm opacity-90">Precision machining equipment</p>
-              </div>
-            </div>
+<div className="
+max-w-7xl
+mx-auto
+px-4
+sm:px-6
+lg:px-8
+text-center
+">
 
-            <div className="relative h-80 rounded-xl overflow-hidden shadow-lg group">
-              <Image
-                src="/quality-inspection.jpg"
-                alt="Quality control"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                <h3 className="text-2xl font-bold">Quality Lab</h3>
-                <p className="text-sm opacity-90">Precision measurement & testing</p>
-              </div>
-            </div>
+<h1 className="
+text-5xl
+lg:text-6xl
+font-bold
+text-slate-900
+mb-6
+">
 
-            <div className="relative h-80 rounded-xl overflow-hidden shadow-lg group">
-              <Image
-                src="/hero-industrial.jpg"
-                alt="Assembly area"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                <h3 className="text-2xl font-bold">Assembly Line</h3>
-                <p className="text-sm opacity-90">Automated assembly & testing</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+Manufacturing
 
-      {/* Machinery Details */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-slate-900 text-center mb-16 text-balance">
-            Equipment & <span className="text-blue-600">Technology</span>
-          </h2>
+<span className="text-blue-600">
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {machinery.map((item, index) => (
-              <div
-                key={index}
-                className="group relative rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 h-64 cursor-pointer"
-              >
-                {/* Background Image */}
-                <Image
-                  src="/machinery-equipment.jpg"
-                  alt={item.title}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-500 brightness-75"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+ Infrastructure
 
-                {/* Content Overlay */}
-                <div className="absolute inset-0 flex flex-col justify-end p-6 z-10">
-                  <h3 className="text-xl font-bold text-white mb-1">{item.title}</h3>
-                  <p className="text-slate-200 text-sm mb-3 line-clamp-2">{item.description}</p>
-                  <p className="text-xs text-blue-300 font-mono">{item.specs}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+</span>
 
-      {/* Workflow Process */}
-      <section className="py-20 bg-secondary/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-foreground text-center mb-16 text-balance">
-            Manufacturing Process
-          </h2>
+</h1>
 
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white rounded-xl p-8 shadow-lg">
-              <div className="space-y-6">
-                <div className="flex gap-6 items-start">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-primary text-white font-bold">
-                      1
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">Raw Material Selection</h3>
-                    <p className="text-muted-foreground mt-2">
-                      Selection of premium quality raw materials meeting international standards
-                    </p>
-                  </div>
-                </div>
+<p className="
+text-xl
+text-slate-600
+max-w-3xl
+mx-auto
+leading-relaxed
+">
 
-                <div className="border-l-2 border-primary ml-5" />
+Jeet Autotech operates modern manufacturing facilities
+for precision turned components,
+CNC machining,
+cold forged products
+and automotive OEM solutions.
 
-                <div className="flex gap-6 items-start">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-primary text-white font-bold">
-                      2
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">Precision Machining</h3>
-                    <p className="text-muted-foreground mt-2">
-                      Advanced CNC machining with multi-axis capabilities for complex geometries
-                    </p>
-                  </div>
-                </div>
+</p>
 
-                <div className="border-l-2 border-primary ml-5" />
+</div>
 
-                <div className="flex gap-6 items-start">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-primary text-white font-bold">
-                      3
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">Surface Treatment</h3>
-                    <p className="text-muted-foreground mt-2">
-                      Coating, plating, and finishing processes for enhanced durability
-                    </p>
-                  </div>
-                </div>
+</section>
 
-                <div className="border-l-2 border-primary ml-5" />
+{/* HIGHLIGHTS */}
 
-                <div className="flex gap-6 items-start">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-primary text-white font-bold">
-                      4
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">Quality Inspection</h3>
-                    <p className="text-muted-foreground mt-2">
-                      Rigorous testing using CMM and precision measurement instruments
-                    </p>
-                  </div>
-                </div>
+<section className="
+py-20
+relative
+overflow-hidden
+">
 
-                <div className="border-l-2 border-primary ml-5" />
+<div className="absolute inset-0">
 
-                <div className="flex gap-6 items-start">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-primary text-white font-bold">
-                      5
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">Packaging & Dispatch</h3>
-                    <p className="text-muted-foreground mt-2">
-                      Secure packaging and timely delivery to customer locations
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<Image
+src="/production-capacity.jpg"
+alt="facility"
+fill
+className="object-cover brightness-50"
+/>
 
-      <Footer />
-    </main>
-  );
+</div>
+
+<div className="
+relative
+z-10
+max-w-7xl
+mx-auto
+px-4
+grid
+md:grid-cols-2
+lg:grid-cols-4
+gap-6
+">
+
+{capabilities.map((item,index)=>(
+
+<div
+key={index}
+
+className="
+bg-white/95
+rounded-2xl
+p-8
+text-center
+shadow-xl
+backdrop-blur
+"
+>
+
+<p className="
+text-slate-500
+mb-2
+">
+
+{item.label}
+
+</p>
+
+<p className="
+text-2xl
+font-bold
+text-blue-600
+">
+
+{item.value}
+
+</p>
+
+</div>
+
+))}
+
+</div>
+
+</section>
+
+{/* FACILITY IMAGES */}
+
+<section className="
+py-20
+bg-slate-50
+">
+
+<div className="
+max-w-7xl
+mx-auto
+px-4
+">
+
+<h2 className="
+text-4xl
+font-bold
+text-center
+mb-16
+text-slate-900
+">
+
+Manufacturing Facilities
+
+</h2>
+
+<div className="
+grid
+md:grid-cols-2
+gap-8
+">
+
+{[
+{
+img:'/factory-floor.jpg',
+title:'Production Floor',
+sub:'Precision Manufacturing Area'
+},
+
+{
+img:'/cnc-machinery.jpg',
+title:'CNC Section',
+sub:'Machining Facility'
+},
+
+{
+img:'/quality-inspection.jpg',
+title:'Inspection Lab',
+sub:'Quality Assurance'
+},
+
+{
+img:'/hero-industrial.jpg',
+title:'Cold Forging',
+sub:'Forging Operations'
+}
+
+].map((item,index)=>(
+
+<div
+key={index}
+className="
+relative
+h-80
+rounded-2xl
+overflow-hidden
+group
+shadow-xl
+"
+>
+
+<Image
+src={item.img}
+alt={item.title}
+fill
+className="
+object-cover
+group-hover:scale-110
+transition
+duration-500
+"
+/>
+
+<div className="
+absolute
+inset-0
+bg-black/40
+"/>
+
+<div className="
+absolute
+bottom-0
+p-6
+text-white
+">
+
+<h3 className="
+text-2xl
+font-bold
+">
+
+{item.title}
+
+</h3>
+
+<p>
+
+{item.sub}
+
+</p>
+
+</div>
+
+</div>
+
+))}
+
+</div>
+
+</div>
+
+</section>
+
+{/* MACHINERY */}
+
+<section className="
+py-20
+bg-white
+">
+
+<div className="
+max-w-7xl
+mx-auto
+px-4
+">
+
+<h2 className="
+text-4xl
+font-bold
+text-center
+mb-16
+">
+
+Equipment &
+
+<span className="text-blue-600">
+
+ Technology
+
+</span>
+
+</h2>
+
+<div className="
+grid
+md:grid-cols-2
+lg:grid-cols-3
+gap-8
+">
+
+{machinery.map((item,index)=>(
+
+<div
+key={index}
+
+className="
+bg-slate-50
+rounded-2xl
+p-8
+hover:shadow-2xl
+transition
+group
+"
+>
+
+<item.icon
+className="
+w-12
+h-12
+text-blue-600
+mb-6
+group-hover:scale-110
+transition
+"
+/>
+
+<h3 className="
+text-xl
+font-bold
+mb-4
+text-slate-900
+">
+
+{item.title}
+
+</h3>
+
+<p className="
+text-slate-600
+mb-4
+leading-relaxed
+">
+
+{item.description}
+
+</p>
+
+<div className="
+text-sm
+text-blue-600
+font-semibold
+">
+
+{item.specs}
+
+</div>
+
+</div>
+
+))}
+
+</div>
+
+</div>
+
+</section>
+
+{/* PROCESS */}
+
+<section className="
+py-20
+bg-slate-50
+">
+
+<div className="
+max-w-5xl
+mx-auto
+px-4
+">
+
+<h2 className="
+text-4xl
+font-bold
+text-center
+mb-16
+">
+
+Manufacturing Process
+
+</h2>
+
+<div className="
+bg-white
+rounded-3xl
+p-10
+shadow-xl
+space-y-10
+">
+
+{[
+'Raw Material Procurement',
+
+'Cold Forging Process',
+
+'CNC Machining Operations',
+
+'Inspection & Quality Checking',
+
+'Final Packing & Dispatch'
+
+].map((step,index)=>(
+
+<div
+key={index}
+className="
+flex
+gap-6
+items-start
+"
+>
+
+<div className="
+w-12
+h-12
+rounded-full
+bg-blue-600
+text-white
+flex
+items-center
+justify-center
+font-bold
+">
+
+{index+1}
+
+</div>
+
+<div>
+
+<h3 className="
+text-xl
+font-bold
+text-slate-900
+">
+
+{step}
+
+</h3>
+
+</div>
+
+</div>
+
+))}
+
+</div>
+
+</div>
+
+</section>
+
+<Footer/>
+
+</main>
+
+)
+
 }

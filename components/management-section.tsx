@@ -1,74 +1,361 @@
 'use client';
 
+import {
+  Crown,
+  Briefcase,
+  Factory,
+  BarChart3,
+  Users
+} from 'lucide-react';
+
 const team = [
   {
-    name: 'Rahul Pratap',
-    position: 'CEO',
-    description: 'Visionary leader with strategic oversight of company operations and growth',
+    name: 'Pooja Singh',
+    position: 'Chief Executive Officer',
+
+    description:
+      'Leading company vision, strategic growth and long-term business development.',
+
+    icon: Crown
   },
+
   {
     name: 'Jitendra Singh',
+
     position: 'Managing Director',
-    description: 'Overall management and strategic business development',
+
+    description:
+      'Responsible for company management, operations and manufacturing direction.',
+
+    icon: Briefcase
   },
+
   {
     name: 'Rajendra Sharma',
+
     position: 'Production Head',
-    description: 'Oversees manufacturing operations and quality standards',
+
+    description:
+      'Managing production planning, manufacturing activities and quality standards.',
+
+    icon: Factory
   },
+
   {
-    name: 'C.V. Patel',
+    name: 'C. V. Patel',
+
     position: 'Marketing Head',
-    description: 'Leads market strategy and customer relationship management',
+
+    description:
+      'Driving market expansion, customer relations and business opportunities.',
+
+    icon: Users
   },
+
   {
     name: 'Ajay Sharma',
+
     position: 'Finance Manager',
-    description: 'Manages financial operations and resource planning',
-  },
+
+    description:
+      'Handling finance operations, budgeting and resource planning.',
+
+    icon: BarChart3
+  }
 ];
 
 export default function ManagementSection() {
+
   return (
-    <section className="py-12 md:py-20 bg-white relative overflow-hidden">
-      {/* Decorative accent */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl -z-10" />
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Title */}
-        <div className="text-center mb-12 md:mb-16 space-y-3 md:space-y-4 animate-fade-in-up">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 text-balance">
-            Our <span className="text-blue-600">Leadership</span>
+
+    <section className="
+    py-16
+    md:py-24
+    bg-slate-50
+    relative
+    overflow-hidden
+    ">
+
+      {/* Background Effects */}
+
+      <div className="
+      absolute
+      top-0
+      left-0
+      w-96
+      h-96
+      bg-blue-600/5
+      rounded-full
+      blur-3xl
+      -z-10
+      " />
+
+      <div className="
+      absolute
+      bottom-0
+      right-0
+      w-80
+      h-80
+      bg-slate-200/40
+      rounded-full
+      blur-3xl
+      -z-10
+      " />
+
+      <div className="
+      max-w-7xl
+      mx-auto
+      px-4
+      sm:px-6
+      lg:px-8
+      ">
+
+        {/* Header */}
+
+        <div className="
+        text-center
+        mb-16
+        space-y-5
+        ">
+
+          <span className="
+          inline-block
+          px-5
+          py-2
+          rounded-full
+          bg-blue-50
+          text-blue-600
+          border
+          border-blue-100
+          font-semibold
+          text-sm
+          ">
+
+            LEADERSHIP TEAM
+
+          </span>
+
+          <h2 className="
+          text-4xl
+          md:text-5xl
+          lg:text-6xl
+          font-bold
+          text-slate-900
+          ">
+
+            Our
+
+            <span className="text-blue-600">
+              {" "}Management
+            </span>
+
           </h2>
-          <p className="text-base md:text-lg text-slate-600 max-w-2xl mx-auto text-balance">
-            Experienced professionals driving manufacturing excellence
+
+          <p className="
+          text-lg
+          text-slate-600
+          max-w-3xl
+          mx-auto
+          leading-relaxed
+          ">
+
+            Experienced leadership driving manufacturing excellence,
+            innovation and sustainable business growth at Jeet Autotech.
+
           </p>
+
         </div>
 
-        {/* Team Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {team.map((member, index) => (
-            <div
-              key={index}
-              className="bg-blue-50 rounded-lg md:rounded-xl p-6 md:p-8 text-center hover:shadow-xl hover:shadow-blue-200 hover:border-blue-300 transition-all duration-300 border border-blue-200 hover:scale-105 animate-fade-in-up group"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              {/* Placeholder Avatar */}
-              <div className="w-16 h-16 md:w-20 md:h-20 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center group-hover:bg-blue-600 group-hover:scale-110 transition-all duration-300">
-                <span className="text-lg md:text-xl font-bold text-blue-600 group-hover:text-white transition-colors">
-                  {member.name
-                    .split(' ')
-                    .map((n) => n[0])
-                    .join('')}
-                </span>
+        {/* Featured Leadership */}
+
+        <div className="
+        grid
+        lg:grid-cols-2
+        gap-8
+        mb-10
+        ">
+
+          {team.slice(0,2).map((member,index)=>{
+
+            const Icon = member.icon;
+
+            return(
+
+              <div
+
+                key={index}
+
+                className="
+                bg-white
+                rounded-3xl
+                p-8
+                shadow-xl
+                border
+                border-slate-100
+                hover:-translate-y-2
+                transition-all
+                duration-300
+                "
+
+              >
+
+                <div className="
+                w-20
+                h-20
+                rounded-2xl
+                bg-blue-100
+                flex
+                items-center
+                justify-center
+                mb-6
+                ">
+
+                  <Icon className="
+                  w-10
+                  h-10
+                  text-blue-600
+                  "/>
+
+                </div>
+
+                <h3 className="
+                text-2xl
+                font-bold
+                text-slate-900
+                mb-2
+                ">
+
+                  {member.name}
+
+                </h3>
+
+                <p className="
+                text-blue-600
+                font-semibold
+                mb-4
+                ">
+
+                  {member.position}
+
+                </p>
+
+                <p className="
+                text-slate-600
+                leading-relaxed
+                ">
+
+                  {member.description}
+
+                </p>
+
               </div>
-              <h3 className="text-base md:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{member.name}</h3>
-              <p className="text-blue-600 font-semibold text-xs md:text-sm mb-2">{member.position}</p>
-              <p className="text-xs md:text-sm text-slate-600 leading-relaxed">{member.description}</p>
-            </div>
-          ))}
+
+            )
+
+          })}
+
         </div>
+
+        {/* Remaining Team */}
+
+        <div className="
+        grid
+        grid-cols-1
+        md:grid-cols-2
+        lg:grid-cols-3
+        gap-7
+        ">
+
+          {team.slice(2).map((member,index)=>{
+
+            const Icon = member.icon;
+
+            return(
+
+              <div
+
+                key={index}
+
+                className="
+                bg-white
+                rounded-2xl
+                p-7
+                text-center
+                border
+                border-slate-100
+                shadow-md
+                hover:shadow-xl
+                hover:-translate-y-2
+                transition-all
+                duration-300
+                "
+
+              >
+
+                <div className="
+                w-16
+                h-16
+                rounded-full
+                bg-blue-100
+                mx-auto
+                flex
+                items-center
+                justify-center
+                mb-5
+                ">
+
+                  <Icon className="
+                  w-8
+                  h-8
+                  text-blue-600
+                  "/>
+
+                </div>
+
+                <h3 className="
+                text-xl
+                font-bold
+                text-slate-900
+                mb-2
+                ">
+
+                  {member.name}
+
+                </h3>
+
+                <p className="
+                text-blue-600
+                font-semibold
+                text-sm
+                mb-3
+                ">
+
+                  {member.position}
+
+                </p>
+
+                <p className="
+                text-slate-600
+                text-sm
+                leading-relaxed
+                ">
+
+                  {member.description}
+
+                </p>
+
+              </div>
+
+            )
+
+          })}
+
+        </div>
+
       </div>
+
     </section>
+
   );
+
 }

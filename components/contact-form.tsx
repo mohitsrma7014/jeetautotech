@@ -1,7 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  Building2
+} from 'lucide-react';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -14,17 +20,27 @@ export default function ContactForm() {
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement |
+      HTMLTextAreaElement |
+      HTMLSelectElement
+    >
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (
+    e: React.FormEvent
+  ) => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend
-    console.log('Form submitted:', formData);
-    // Reset form
+
+    console.log(formData);
+
     setFormData({
       name: '',
       email: '',
@@ -36,195 +52,518 @@ export default function ContactForm() {
   };
 
   return (
-    <section className="py-12 md:py-20 bg-white relative overflow-hidden">
-      {/* Decorative accent */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl -z-10" />
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-          {/* Contact Information */}
-          <div className="space-y-6 md:space-y-8 animate-fade-in-left">
+    <section className="py-16 lg:py-24 bg-slate-50 relative overflow-hidden">
+
+      {/* Background Blur */}
+
+      <div className="
+      absolute
+      top-0
+      left-0
+      w-[400px]
+      h-[400px]
+      rounded-full
+      bg-blue-600/5
+      blur-3xl
+      -z-10
+      " />
+
+      <div className="
+      max-w-7xl
+      mx-auto
+      px-4
+      sm:px-6
+      lg:px-8
+      ">
+
+        <div className="
+        grid
+        grid-cols-1
+        lg:grid-cols-3
+        gap-10
+        ">
+
+          {/* LEFT CONTACT SIDE */}
+
+          <div className="space-y-8">
+
             <div>
-              <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-3 md:mb-4">Get in Touch</h3>
-              <p className="text-sm md:text-base text-muted-foreground mb-6 md:mb-8 leading-relaxed">
-                Have questions? Our team is ready to help. Contact us today for more information
-                about our products and services.
+
+              <span className="
+              inline-block
+              px-4
+              py-2
+              rounded-full
+              bg-blue-100
+              text-blue-700
+              text-sm
+              font-semibold
+              mb-4
+              ">
+
+                Contact Jeet Autotech
+
+              </span>
+
+              <h2 className="
+              text-3xl
+              lg:text-4xl
+              font-bold
+              text-slate-900
+              mb-4
+              ">
+
+                Let’s Discuss Your Manufacturing Requirements
+
+              </h2>
+
+              <p className="
+              text-slate-600
+              leading-relaxed
+              ">
+
+                Contact our team for precision turned components,
+                CNC machined parts, cold forged products,
+                OEM manufacturing support and custom solutions.
+
               </p>
+
             </div>
 
-            {/* Contact Details */}
-            <div className="space-y-4 md:space-y-6">
-              <div className="flex gap-4 group hover:bg-accent/30 p-3 rounded-lg transition-colors">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center w-10 h-10 bg-accent rounded-lg group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-                    <Phone className="w-5 h-5 text-primary group-hover:text-white transition-colors" />
-                  </div>
+            {/* CONTACT CARDS */}
+
+            <div className="space-y-5">
+
+              {/* Phone */}
+
+              <div className="
+              bg-white
+              rounded-2xl
+              p-5
+              shadow-sm
+              border
+              border-slate-200
+              hover:shadow-lg
+              transition
+              flex
+              gap-4
+              ">
+
+                <div className="
+                w-12
+                h-12
+                rounded-xl
+                bg-blue-100
+                flex
+                items-center
+                justify-center
+                ">
+
+                  <Phone className="
+                  w-5
+                  h-5
+                  text-blue-600
+                  " />
+
                 </div>
+
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1 text-sm md:text-base">Phone</h4>
-                  <p className="text-muted-foreground text-xs md:text-sm">+91-XXX-XXX-XXXX</p>
+
+                  <h4 className="
+                  font-bold
+                  text-slate-900
+                  ">
+
+                    Phone Numbers
+
+                  </h4>
+
+                  {/* Replace with PPT numbers */}
+
+                  <p className="text-slate-600 text-sm">
+
+                    +91 XXXXX XXXXX
+
+                  </p>
+
+                  <p className="text-slate-600 text-sm">
+
+                    +91 XXXXX XXXXX
+
+                  </p>
+
                 </div>
+
               </div>
 
-              <div className="flex gap-4 group hover:bg-accent/30 p-3 rounded-lg transition-colors">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center w-10 h-10 bg-accent rounded-lg group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-                    <Mail className="w-5 h-5 text-primary group-hover:text-white transition-colors" />
-                  </div>
+              {/* Email */}
+
+              <div className="
+              bg-white
+              rounded-2xl
+              p-5
+              shadow-sm
+              border
+              border-slate-200
+              hover:shadow-lg
+              transition
+              flex
+              gap-4
+              ">
+
+                <div className="
+                w-12
+                h-12
+                rounded-xl
+                bg-blue-100
+                flex
+                items-center
+                justify-center
+                ">
+
+                  <Mail className="
+                  w-5
+                  h-5
+                  text-blue-600
+                  " />
+
                 </div>
+
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1 text-sm md:text-base">Email</h4>
-                  <p className="text-muted-foreground text-xs md:text-sm">info@jeetautotech.com</p>
+
+                  <h4 className="
+                  font-bold
+                  text-slate-900
+                  ">
+
+                    Email Address
+
+                  </h4>
+
+                  {/* Replace with PPT mail */}
+
+                  <p className="text-slate-600 text-sm">
+
+                    info@jeetautotech.com
+
+                  </p>
+
+                  <p className="text-slate-600 text-sm">
+
+                    sales@jeetautotech.com
+
+                  </p>
+
                 </div>
+
               </div>
 
-              <div className="flex gap-4 group hover:bg-accent/30 p-3 rounded-lg transition-colors">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center w-10 h-10 bg-accent rounded-lg group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-                    <MapPin className="w-5 h-5 text-primary group-hover:text-white transition-colors" />
-                  </div>
+              {/* Address */}
+
+              <div className="
+              bg-white
+              rounded-2xl
+              p-5
+              shadow-sm
+              border
+              border-slate-200
+              hover:shadow-lg
+              transition
+              flex
+              gap-4
+              ">
+
+                <div className="
+                w-12
+                h-12
+                rounded-xl
+                bg-blue-100
+                flex
+                items-center
+                justify-center
+                ">
+
+                  <MapPin className="
+                  w-5
+                  h-5
+                  text-blue-600
+                  " />
+
                 </div>
+
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1 text-sm md:text-base">Location</h4>
-                  <p className="text-muted-foreground text-xs md:text-sm">Industrial Area, India</p>
+
+                  <h4 className="
+                  font-bold
+                  text-slate-900
+                  ">
+
+                    Manufacturing Unit
+
+                  </h4>
+
+                  {/* Replace PPT address */}
+
+                  <p className="
+                  text-slate-600
+                  text-sm
+                  leading-relaxed
+                  ">
+
+                    Industrial Area,
+                    Rajasthan,
+                    India
+
+                  </p>
+
                 </div>
+
               </div>
+
+              {/* Business Hours */}
+
+              <div className="
+              bg-white
+              rounded-2xl
+              p-5
+              shadow-sm
+              border
+              border-slate-200
+              flex
+              gap-4
+              ">
+
+                <div className="
+                w-12
+                h-12
+                rounded-xl
+                bg-blue-100
+                flex
+                items-center
+                justify-center
+                ">
+
+                  <Clock className="
+                  w-5
+                  h-5
+                  text-blue-600
+                  " />
+
+                </div>
+
+                <div>
+
+                  <h4 className="
+                  font-bold
+                  text-slate-900
+                  ">
+
+                    Working Hours
+
+                  </h4>
+
+                  <p className="text-slate-600 text-sm">
+
+                    Mon – Sat
+
+                  </p>
+
+                  <p className="text-slate-600 text-sm">
+
+                    9:00 AM – 6:00 PM
+
+                  </p>
+
+                </div>
+
+              </div>
+
             </div>
 
-            {/* Business Hours */}
-            <div className="bg-gradient-to-br from-secondary/30 to-accent/10 rounded-lg p-4 md:p-6 border border-border/50 hover:shadow-lg transition-shadow">
-              <h4 className="font-semibold text-foreground mb-3 text-sm md:text-base">Business Hours</h4>
-              <ul className="space-y-2 text-xs md:text-sm text-muted-foreground">
-                <li className="flex justify-between hover:text-primary transition-colors">
-                  <span>Monday - Friday:</span>
-                  <span className="font-medium">9:00 AM - 6:00 PM</span>
-                </li>
-                <li className="flex justify-between hover:text-primary transition-colors">
-                  <span>Saturday:</span>
-                  <span className="font-medium">10:00 AM - 4:00 PM</span>
-                </li>
-                <li className="flex justify-between hover:text-primary transition-colors">
-                  <span>Sunday:</span>
-                  <span className="font-medium">Closed</span>
-                </li>
-              </ul>
-            </div>
           </div>
 
-          {/* Contact Form */}
-          <form onSubmit={handleSubmit} className="lg:col-span-2 space-y-4 md:space-y-6 animate-fade-in-right">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              <div>
-                <label htmlFor="name" className="block text-xs md:text-sm font-semibold text-foreground mb-2">
-                  Full Name
-                </label>
+          {/* RIGHT FORM */}
+
+          <div className="
+          lg:col-span-2
+          bg-white
+          rounded-3xl
+          p-8
+          shadow-xl
+          border
+          border-slate-200
+          ">
+
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-6"
+            >
+
+              <div className="
+              grid
+              md:grid-cols-2
+              gap-6
+              ">
+
                 <input
                   type="text"
-                  id="name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
+                  placeholder="Full Name"
                   required
-                  className="w-full px-3 md:px-4 py-2 md:py-3 bg-secondary rounded-lg border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm"
-                  placeholder="John Doe"
+                  className="
+                  w-full
+                  p-4
+                  rounded-xl
+                  border
+                  border-slate-300
+                  focus:border-blue-600
+                  outline-none
+                  "
                 />
-              </div>
 
-              <div>
-                <label htmlFor="email" className="block text-xs md:text-sm font-semibold text-foreground mb-2">
-                  Email Address
-                </label>
                 <input
                   type="email"
-                  id="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
+                  placeholder="Email Address"
                   required
-                  className="w-full px-3 md:px-4 py-2 md:py-3 bg-secondary rounded-lg border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm"
-                  placeholder="john@company.com"
+                  className="
+                  w-full
+                  p-4
+                  rounded-xl
+                  border
+                  border-slate-300
+                  focus:border-blue-600
+                  outline-none
+                  "
                 />
-              </div>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              <div>
-                <label htmlFor="phone" className="block text-xs md:text-sm font-semibold text-foreground mb-2">
-                  Phone Number
-                </label>
+              </div>
+
+              <div className="
+              grid
+              md:grid-cols-2
+              gap-6
+              ">
+
                 <input
-                  type="tel"
-                  id="phone"
+                  type="text"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-3 md:px-4 py-2 md:py-3 bg-secondary rounded-lg border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm"
-                  placeholder="+91-XXX-XXX-XXXX"
+                  placeholder="Phone Number"
+                  className="
+                  w-full
+                  p-4
+                  rounded-xl
+                  border
+                  border-slate-300
+                  "
                 />
-              </div>
 
-              <div>
-                <label htmlFor="company" className="block text-xs md:text-sm font-semibold text-foreground mb-2">
-                  Company Name
-                </label>
                 <input
                   type="text"
-                  id="company"
                   name="company"
                   value={formData.company}
                   onChange={handleChange}
-                  className="w-full px-3 md:px-4 py-2 md:py-3 bg-secondary rounded-lg border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm"
-                  placeholder="Your Company"
+                  placeholder="Company Name"
+                  className="
+                  w-full
+                  p-4
+                  rounded-xl
+                  border
+                  border-slate-300
+                  "
                 />
-              </div>
-            </div>
 
-            <div>
-              <label htmlFor="subject" className="block text-xs md:text-sm font-semibold text-foreground mb-2">
-                Subject
-              </label>
+              </div>
+
               <select
-                id="subject"
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
                 required
-                className="w-full px-3 md:px-4 py-2 md:py-3 bg-secondary rounded-lg border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm"
+                className="
+                w-full
+                p-4
+                rounded-xl
+                border
+                border-slate-300
+                "
               >
-                <option value="">Select a subject</option>
-                <option value="product-inquiry">Product Inquiry</option>
-                <option value="quote">Request a Quote</option>
-                <option value="partnership">Partnership Opportunity</option>
-                <option value="support">Technical Support</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
 
-            <div>
-              <label htmlFor="message" className="block text-xs md:text-sm font-semibold text-foreground mb-2">
-                Message
-              </label>
+                <option value="">
+                  Select Requirement
+                </option>
+
+                <option>
+                  CNC Components
+                </option>
+
+                <option>
+                  Cold Forged Parts
+                </option>
+
+                <option>
+                  OEM Manufacturing
+                </option>
+
+                <option>
+                  Product Inquiry
+                </option>
+
+                <option>
+                  Quote Request
+                </option>
+
+              </select>
+
               <textarea
-                id="message"
+                rows={6}
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
+                placeholder="Enter your requirement..."
                 required
-                rows={6}
-                className="w-full px-3 md:px-4 py-2 md:py-3 bg-secondary rounded-lg border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none text-sm"
-                placeholder="Tell us about your requirements..."
+                className="
+                w-full
+                p-4
+                rounded-xl
+                border
+                border-slate-300
+                resize-none
+                "
               />
-            </div>
 
-            <button
-              type="submit"
-              className="w-full px-6 py-3 md:py-4 bg-primary text-white rounded-lg font-semibold hover:bg-blue-800 active:scale-95 transition-all duration-200 shadow-lg hover:shadow-xl text-sm md:text-base"
-            >
-              Send Message
-            </button>
-          </form>
+              <button
+                type="submit"
+                className="
+                w-full
+                py-4
+                rounded-xl
+                bg-blue-600
+                text-white
+                font-semibold
+                hover:bg-blue-700
+                transition
+                "
+              >
+
+                Send Inquiry
+
+              </button>
+
+            </form>
+
+          </div>
+
         </div>
+
       </div>
+
     </section>
   );
 }
